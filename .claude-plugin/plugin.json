@@ -1,0 +1,7 @@
+{
+  "name": "kit",
+  "version": "1.0.0",
+  "description": "Skills (motion, deslop, perf, web-interface-guidelines, projeto-novo) and agents (implementer, verifier) for UI and product work.",
+  "author": { "name": "agouveiabr" },
+  "license": "MIT"
+}

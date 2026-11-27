@@ -1,0 +1,14 @@
+{
+  "name": "agouveiabr",
+  "owner": {
+    "name": "agouveiabr"
+  },
+  "description": "agouveiabr's Claude Code plugins: UI motion, de-slop, performance and project kickoff.",
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./",
+      "description": "Skills and agents for fluid lightweight web motion, de-slopping AI-looking UI, measured performance work, starting projects from zero, and an implement \u2192 verify workflow."
+    }
+  ]
+}

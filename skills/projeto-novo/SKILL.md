@@ -1,0 +1,47 @@
+---
+name: projeto-novo
+description: "Começa um projeto do zero, da ideia ao plano de construção: conceito, escopo e regras de negócio, stack, marca e design system, telas no Paper, scaffold e plano. Use quando o usuário quiser iniciar, idealizar ou planejar um projeto novo numa pasta vazia ou quase vazia."
+argument-hint: "[ideia | escopo | stack | design | telas | scaffold | plano]"
+---
+Comece (ou retome) um projeto do zero na pasta atual.
+
+## Antes de qualquer fase
+- A pasta atual é a do projeto. Sem git: `git init` e `git switch -c docs/kickoff` (nunca trabalhar na `main`).
+- **O estado vive nos arquivos, não na conversa.** Leia o que já existe em `docs/` e `DESIGN.md` e mostre: "fases prontas: …; próxima: …". Com argumento (`/projeto-novo design`), vá direto para essa fase (refazer = mostrar o arquivo atual e propor mudanças, nunca sobrescrever sem ok).
+- Uma fase por vez. Cada fase termina num arquivo e numa **parada para o ok do usuário**.
+- Perguntas uma de cada vez, sempre com a sua recomendação e o porquê (estilo grill-me). Se a resposta está no que já foi escrito, leia em vez de perguntar.
+
+## Fases
+1. **Ideia** → `docs/ideia.md`
+   Problema, para quem, como resolvem hoje, proposta, o que o projeto **não** é, e 1–2 métricas de sucesso do MVP. Escreva com as palavras do usuário. Esforço recomendado: `/effort high`.
+2. **Escopo e regras** → `docs/escopo.md` e `docs/regras-de-negocio.md`
+   Personas, fluxos principais (passo a passo), o que entra no MVP e o que fica para depois. Regras numeradas e verificáveis ("R1: …"). Este arquivo é a fonte da verdade das regras.
+3. **Stack e arquitetura** → `docs/decisoes/0001-stack.md`
+   Proponha no máximo 2 opções a partir das fases 1–2 e do que o usuário já domina; recomende uma. Inclua: estrutura de pastas, banco, auth, onde hospedar e custo mensal, dados pessoais/LGPD (se houver: dados de mentira em dev) e o `risco:` (`alto`/`medio`/`baixo`). Consulte docs atuais (Context7) para versões. Esforço recomendado: `/effort high`.
+4. **Marca e design system** → `docs/marca/` e `DESIGN.md`
+   - Marca (opcional; pule se o usuário disser "sem marca agora"): 3–5 opções de nome com o porquê (checagem de domínio só se pedirem); 2–3 rascunhos de logo em SVG com a skill `vectorcraft-illustration`; 3 adjetivos de tom, paleta e tipografia.
+   - Design system com a skill `impeccable` (ou `craft-setup`). O `DESIGN.md` tem estas seções, todas obrigatórias:
+     1. **Tokens** em dois níveis: primitivos (`blue-600`) e semânticos (`color-action-primary`, `color-feedback-error`); componentes usam só os semânticos. Light e dark, cores de feedback.
+     2. **Tipografia:** escala de tamanhos, pesos e altura de linha, com o uso de cada nível.
+     3. **Estilos:** escala de espaçamento (4 ou 8px), raios, bordas e sombras.
+     4. **Componentes base:** consomem os tokens, sem estilo próprio, com os estados (hover, foco, desabilitado, carregando, erro) e contraste mínimo.
+     5. **Patterns:** soluções que se repetem no produto (ex.: listagem com filtro, formulário com validação, confirmação de ação destrutiva, login), com a estrutura de cada uma.
+     6. **Decisões de uso:** regras para o que o agente não deduz do código (ex.: modal só para ação curta sem navegação; uma ação primária por tela; radio até 5 opções, depois select; quando usar toast ou mensagem inline).
+     Patterns e decisões começam pequenos (3–5 de cada) e crescem: cada escolha nova de UI feita numa tela vira item aqui.
+5. **Telas no Paper**
+   - Paper não conectado → pare e peça para abrir o Paper. Não troque de ferramenta sozinho. Plano B só se o usuário pedir: HTML estático em `docs/telas/`.
+   - Passada 1: wireframe de todas as telas do MVP (cinza, layout e fluxo). Ok do usuário.
+   - Passada 2: alta fidelidade com os tokens do `DESIGN.md`, só nas telas aprovadas.
+   - Para cada tela, os estados: padrão, vazio, carregando, erro, parcial, sem permissão. Liste em `docs/telas.md` (tela → fluxo → estados → link do Paper).
+6. **Scaffold**
+   Delegue ao agente `implementer` a criação do projeto na stack de `docs/decisoes/0001-stack.md` (estrutura, lint, typecheck, formatter, `.env.example` sem segredos). Instalar dependências pede aprovação. Depois rode `/projeto-init` (entra no modo leve ou completo sozinho).
+7. **Plano** → `docs/plano.md`
+   MVP em passos pequenos e ordenados; cada passo = uma branch, com critério de pronto. Inclua a auditoria de segurança (`security-audit`) antes do MVP e registre `auditoria:` na nota do vault depois.
+
+## Fim de cada fase
+1. Mostre o arquivo gerado e espere o ok.
+2. Proponha o commit (`docs: ideia`, `docs: escopo e regras`, `docs: stack decision`, …). Commit só com autorização explícita.
+3. Se o ambiente tiver um vault de notas com script de backup (ex.: `~/DEV/mAInd/Config/wrap.sh`) e a nota do projeto já existir, rode o backup; senão, pule.
+4. Pergunte se o usuário quer seguir nesta sessão ou abrir outra (avise se a sessão já estiver longa). Não é regra: ele decide.
+
+$ARGUMENTS
