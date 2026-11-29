@@ -36,7 +36,7 @@ Comece (ou retome) um projeto do zero na pasta atual.
 6. **Scaffold**
    Delegue ao agente `implementer` a criação do projeto na stack de `docs/decisoes/0001-stack.md` (estrutura, lint, typecheck, formatter, `.env.example` sem segredos). Instalar dependências pede aprovação. Depois rode `/projeto-init` (entra no modo leve ou completo sozinho).
 7. **Plano** → `docs/plano.md`
-   MVP em passos pequenos e ordenados; cada passo = uma branch, com critério de pronto. Inclua a auditoria de segurança (`security-audit`) antes do MVP e registre `auditoria:` na nota do vault depois.
+   MVP em passos pequenos e ordenados; cada passo = uma branch, com critério de pronto. Para cada passo, classifique tipo (feature, correcao, ajuste, infra, doc) e tamanho (P/M/G). Se o ambiente tiver uma base de entregas (ex.: `~/DEV/mAInd/Config/entregas.py estimar --tipo <t> --tam <P|M|G>`), dê uma faixa por comparáveis, separando trabalho do agente de prazo até o merge; sem base ou com menos de 3 comparáveis, escreva "não sei" — nunca estime em dias de gente. Inclua a auditoria de segurança (`security-audit`) antes do MVP e registre `auditoria:` na nota do vault depois.
 
 ## Fim de cada fase
 1. Mostre o arquivo gerado e espere o ok.
