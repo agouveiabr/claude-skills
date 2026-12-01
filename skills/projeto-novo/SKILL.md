@@ -13,11 +13,11 @@ Comece (ou retome) um projeto do zero na pasta atual.
 
 ## Fases
 1. **Ideia** → `docs/ideia.md`
-   Problema, para quem, como resolvem hoje, proposta, o que o projeto **não** é, e 1–2 métricas de sucesso do MVP. Escreva com as palavras do usuário. Esforço recomendado: `/effort high`.
+   Problema, para quem, como resolvem hoje, proposta, o que o projeto **não** é, e 1–2 métricas de sucesso do MVP. Pergunte também qual o MVP mais simples que testa se alguém quer isso (às vezes um formulário e trabalho manual bastam), para separar o MVP do produto inteiro. Escreva com as palavras do usuário. Esforço recomendado: `/effort high`.
 2. **Escopo e regras** → `docs/escopo.md` e `docs/regras-de-negocio.md`
    Personas, fluxos principais (passo a passo), o que entra no MVP e o que fica para depois. Regras numeradas e verificáveis ("R1: …"). Este arquivo é a fonte da verdade das regras.
 3. **Stack e arquitetura** → `docs/decisoes/0001-stack.md`
-   Proponha no máximo 2 opções a partir das fases 1–2 e do que o usuário já domina; recomende uma. Inclua: estrutura de pastas, banco, auth, onde hospedar e custo mensal, dados pessoais/LGPD (se houver: dados de mentira em dev) e o `risco:` (`alto`/`medio`/`baixo`). Consulte docs atuais (Context7) para versões. Esforço recomendado: `/effort high`.
+   Proponha no máximo 2 opções a partir das fases 1–2 e do que o usuário já domina; recomende uma. Prefira o simples e conhecido a construir infraestrutura própria (evite overengineering). Se houver dúvida técnica real ("essa biblioteca/serviço faz isso?"), proponha uma PoC pequena e descartável antes de decidir. Inclua: estrutura de pastas, banco, auth, onde hospedar e custo mensal, dados pessoais/LGPD (se houver: dados de mentira em dev) e o `risco:` (`alto`/`medio`/`baixo`). Consulte docs atuais (Context7) para versões. Esforço recomendado: `/effort high`.
 4. **Marca e design system** → `docs/marca/` e `DESIGN.md`
    - Marca (opcional; pule se o usuário disser "sem marca agora"): 3–5 opções de nome com o porquê (checagem de domínio só se pedirem); 2–3 rascunhos de logo em SVG com a skill `vectorcraft-illustration`; 3 adjetivos de tom, paleta e tipografia.
    - Design system com a skill `impeccable` (ou `craft-setup`). O `DESIGN.md` tem estas seções, todas obrigatórias:
@@ -33,10 +33,15 @@ Comece (ou retome) um projeto do zero na pasta atual.
    - Passada 1: wireframe de todas as telas do MVP (cinza, layout e fluxo). Ok do usuário.
    - Passada 2: alta fidelidade com os tokens do `DESIGN.md`, só nas telas aprovadas.
    - Para cada tela, os estados: padrão, vazio, carregando, erro, parcial, sem permissão. Liste em `docs/telas.md` (tela → fluxo → estados → link do Paper).
-6. **Scaffold**
+6. **Scaffold e Milestone 0 (no ar desde o primeiro dia)**
    Delegue ao agente `implementer` a criação do projeto na stack de `docs/decisoes/0001-stack.md` (estrutura, lint, typecheck, formatter, `.env.example` sem segredos). Instalar dependências pede aprovação. Depois rode `/projeto-init` (entra no modo leve ou completo sozinho).
-7. **Plano** → `docs/plano.md`
-   MVP em passos pequenos e ordenados; cada passo = uma branch, com critério de pronto. Para cada passo, classifique tipo (feature, correcao, ajuste, infra, doc) e tamanho (P/M/G). Se o ambiente tiver uma base de entregas (ex.: `~/DEV/mAInd/Config/entregas.py estimar --tipo <t> --tam <P|M|G>`), dê uma faixa por comparáveis, separando trabalho do agente de prazo até o merge; sem base ou com menos de 3 comparáveis, escreva "não sei" — nunca estime em dias de gente. Inclua a auditoria de segurança (`security-audit`) antes do MVP e registre `auditoria:` na nota do vault depois.
+   Milestone 0: uma página "em construção" publicada no host escolhido (domínio, se houver), com deploy automático a partir do repositório. O caminho até produção fica pronto antes de qualquer funcionalidade. Deploy, domínio e DNS pedem aprovação.
+7. **Plano** → `docs/plano.md` e Milestones/Issues no GitHub
+   - **Milestone 1: Fundação**, antes das funcionalidades, com o que couber na stack: testes automatizados rodando (com um teste de verdade), endpoint ou página de saúde (`/status`), variáveis de ambiente (`.env.example`), migrations do banco, ambiente de homologação, CI (testes + lint) e padrão de commits.
+   - Depois, uma milestone por bloco de valor do MVP (ex.: usuários e acesso; fluxo principal; telas).
+   - Cada passo é uma Issue pequena (independente, valiosa, testável, cabe numa branch), com critério de pronto. Nada de tudo-ou-nada: se um passo não cabe numa sessão, quebre mais.
+   - Com aprovação, crie as Milestones e Issues no GitHub com `gh` (`gh api repos/{owner}/{repo}/milestones`, `gh issue create --milestone`).
+   - Para cada passo, classifique tipo (feature, correcao, ajuste, infra, doc) e tamanho (P/M/G). Se o ambiente tiver uma base de entregas (ex.: `~/DEV/mAInd/Config/entregas.py estimar --tipo <t> --tam <P|M|G>`), dê uma faixa por comparáveis, separando trabalho do agente de prazo até o merge; sem base ou com menos de 3 comparáveis, escreva "não sei" — nunca estime em dias de gente. Inclua a auditoria de segurança (`security-audit`) antes do MVP e registre `auditoria:` na nota do vault depois.
 
 ## Fim de cada fase
 1. Mostre o arquivo gerado e espere o ok.
