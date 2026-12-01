@@ -1,6 +1,6 @@
 ---
 name: projeto-novo
-description: "Começa um projeto do zero, da ideia ao plano de construção: conceito, escopo e regras de negócio, stack, marca e design system, telas no Paper, scaffold e plano. Use quando o usuário quiser iniciar, idealizar ou planejar um projeto novo numa pasta vazia ou quase vazia."
+description: "Começa um projeto do zero, da ideia ao plano de construção: conceito, escopo e regras de negócio, stack, marca e design system, telas no Penpot, scaffold e plano. Use quando o usuário quiser iniciar, idealizar ou planejar um projeto novo numa pasta vazia ou quase vazia."
 argument-hint: "[ideia | escopo | stack | design | telas | scaffold | plano]"
 ---
 Comece (ou retome) um projeto do zero na pasta atual.
@@ -28,11 +28,15 @@ Comece (ou retome) um projeto do zero na pasta atual.
      5. **Patterns:** soluções que se repetem no produto (ex.: listagem com filtro, formulário com validação, confirmação de ação destrutiva, login), com a estrutura de cada uma.
      6. **Decisões de uso:** regras para o que o agente não deduz do código (ex.: modal só para ação curta sem navegação; uma ação primária por tela; radio até 5 opções, depois select; quando usar toast ou mensagem inline).
      Patterns e decisões começam pequenos (3–5 de cada) e crescem: cada escolha nova de UI feita numa tela vira item aqui.
-5. **Telas no Paper**
-   - Paper não conectado → pare e peça para abrir o Paper. Não troque de ferramenta sozinho. Plano B só se o usuário pedir: HTML estático em `docs/telas/`.
+5. **Telas no Penpot**
+   - Ferramenta principal: Penpot (nuvem, design.penpot.app) pelo MCP `penpot`. Pré-requisito: o arquivo aberto no navegador com o MCP conectado (aba ativa). Sem as ferramentas `penpot` ou com "No userToken found", pare e peça ao usuário para conectar; não peça, leia nem grave o token.
+   - Use `high_level_overview` e `penpot_api_info` antes de desenhar; crie com `execute_code` (API de plugins), em poucas chamadas grandes.
+   - Comece pelos tokens do `DESIGN.md` (cores, espaçamentos, tipografia) e componentes base; as telas usam os tokens e os componentes, não valores soltos. Defina a fonte do `DESIGN.md` (o padrão do Penpot é Work Sans).
    - Passada 1: wireframe de todas as telas do MVP (cinza, layout e fluxo). Ok do usuário.
-   - Passada 2: alta fidelidade com os tokens do `DESIGN.md`, só nas telas aprovadas.
-   - Para cada tela, os estados: padrão, vazio, carregando, erro, parcial, sem permissão. Liste em `docs/telas.md` (tela → fluxo → estados → link do Paper).
+   - Passada 2: alta fidelidade com os tokens, só nas telas aprovadas.
+   - Para cada tela, os estados: padrão, vazio, carregando, erro, parcial, sem permissão. Liste em `docs/telas.md` (tela → fluxo → estados → nome do board no Penpot).
+   - Para conferir, exporte cada board com `export_shape` (a imagem volta para o agente; salve em `docs/telas/` se precisar do arquivo).
+   - Sem Penpot (navegador fechado, offline, muitas telas em lote): FigCraft CLI (`figcraft-cli run` com script JSON → `render` PNG e `convert` para `.penpot`, que o usuário importa no Penpot). Plano B só se o usuário pedir: HTML estático em `docs/telas/`.
 6. **Scaffold**
    Delegue ao agente `implementer` a criação do projeto na stack de `docs/decisoes/0001-stack.md` (estrutura, lint, typecheck, formatter, `.env.example` sem segredos). Instalar dependências pede aprovação. Depois rode `/projeto-init` (entra no modo leve ou completo sozinho).
 7. **Plano** → `docs/plano.md`
